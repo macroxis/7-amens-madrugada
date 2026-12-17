@@ -97,8 +97,8 @@ footer{margin-top:auto;width:100%;border-top:1px solid #E5DAC0;padding:22px 16px
 /* ======================= CONFIGURACAO ======================= */
 var CONFIG = {
 VIDEO_ID: "gQn153q4F30",
-OFERTA_EM: "46:00",
-DOWNSELL_EM: "51:50",
+OFERTA_EM: "46:56",
+DOWNSELL_EM: "52:37",
 DURACAO: "53:00",
 CHECKOUT_197: "https://COLE-AQUI-O-LINK-DO-CHECKOUT-197",
 CHECKOUT_97: "https://COLE-AQUI-O-LINK-DO-CHECKOUT-97",
@@ -126,7 +126,7 @@ $("tag").hidden=!down;
 $("price").textContent=down?"R$ 97":"R$ 197";
 var parc=down?CONFIG.PARCELAS_97:CONFIG.PARCELAS_197;
 $("parcelas").textContent=parc?("ou "+parc):"";
-$("cta").textContent=down?"QUERO POR R$ 97":"QUERO MEU ACESSO AGORA";
+$("cta").textContent=down?"QUERO MEU ACESSO POR R$ 97":"QUERO REZAR AS 7 MADRUGADAS";
 $("cta").href=withParams(down?CONFIG.CHECKOUT_97:CONFIG.CHECKOUT_197);
 var box=$("oferta"); box.hidden=false;
 var card=box.querySelector(".card"); card.style.animation="none"; void card.offsetWidth; card.style.animation="";
