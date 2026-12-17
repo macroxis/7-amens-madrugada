@@ -19,8 +19,9 @@ main{width:100%;max-width:760px;padding:36px 16px 24px;display:flex;flex-directi
 .orn span{width:36px;height:1px;background:#D9C9A0}
 h1{margin:0;font-family:Lora,Georgia,serif;font-weight:600;font-size:clamp(28px,5.4vw,44px);line-height:1.18;text-align:center}
 h1 em{font-style:normal;color:#947535}
-.player{position:relative;width:100%;max-width:720px;aspect-ratio:16/9;background:#1C2B22;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(40,56,46,.28)}
-.player #yt,.player iframe{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border:0}
+.player{position:relative;width:100%;max-width:380px;aspect-ratio:9/16;background:#1C2B22;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(40,56,46,.28)}
+/* iframe maior que o player: o titulo e o logo do YouTube ficam fora da area visivel */
+.player #yt,.player iframe{position:absolute;left:0;top:-90px;width:100%;height:calc(100% + 180px);pointer-events:none;border:0}
 .hit{position:absolute;inset:0;z-index:2;cursor:pointer;background:transparent;border:0;padding:0}
 .cover{position:absolute;inset:0;z-index:3;border:0;padding:0 20px 44px;cursor:pointer;color:#fff;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;background:linear-gradient(0deg,rgba(16,35,25,.9),rgba(16,35,25,.15) 65%),var(--thumb) center/cover no-repeat #1C2B22}
 .cover[hidden]{display:none}
@@ -137,17 +138,18 @@ if(maxT>5){$("coverSub").textContent="Você já começou a ouvir";$("coverTitle"
 function setBar(t){var f=Math.min(1,t/TOTAL);$("bar").style.width=((1-Math.pow(1-f,3))*100).toFixed(2)+"%";}
 setBar(maxT);
 var player, unlocked=false;
+function noCC(){try{player.unloadModule("captions");player.unloadModule("cc");}catch(e){}}
 window.onYouTubeIframeAPIReady=function(){
 player=new YT.Player("yt",{
 videoId:CONFIG.VIDEO_ID,
 host:"https://www.youtube-nocookie.com",
 playerVars:{autoplay:1,mute:1,controls:0,disablekb:1,fs:0,rel:0,modestbranding:1,iv_load_policy:3,playsinline:1,cc_load_policy:0},
 events:{
-onReady:function(){player.mute();player.playVideo();},
+onReady:function(){player.mute();player.playVideo();noCC();},
 onStateChange:function(e){
 if(!unlocked)return;
 if(e.data===YT.PlayerState.PAUSED)$("paused").hidden=false;
-if(e.data===YT.PlayerState.PLAYING)$("paused").hidden=true;
+if(e.data===YT.PlayerState.PLAYING){$("paused").hidden=true;noCC();}
 if(e.data===YT.PlayerState.ENDED){$("paused").hidden=false;setStage(2);}
 }
 }
