@@ -23,10 +23,10 @@ h1 em{font-style:normal;color:#947535}
 /* iframe maior que o player: o titulo e o logo do YouTube ficam fora da area visivel */
 .player #yt,.player iframe{position:absolute;left:0;top:-90px;width:100%;height:calc(100% + 180px);pointer-events:none;border:0}
 .hit{position:absolute;inset:0;z-index:2;cursor:pointer;background:transparent;border:0;padding:0}
-.cover{position:absolute;inset:0;z-index:3;border:0;padding:0 20px 44px;cursor:pointer;color:#fff;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;background:linear-gradient(0deg,rgba(16,35,25,.9),rgba(16,35,25,.15) 65%),var(--thumb) center/cover no-repeat #1C2B22}
+.cover{position:absolute;inset:0;z-index:3;border:0;padding:0 18px 40px;cursor:pointer;color:#fff;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;background:linear-gradient(0deg,rgba(16,35,25,.85),rgba(16,35,25,.05) 55%),var(--thumb) center/cover no-repeat #1C2B22}
 .cover[hidden]{display:none}
-.sound{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;text-shadow:0 1px 4px rgba(0,0,0,.5)}
-.pill{display:inline-flex;align-items:center;gap:10px;background:#ECD69A;color:#26392E;font-size:19px;font-weight:600;padding:15px 30px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.sound{font-size:15px;font-weight:500;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.pill{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:340px;background:#ECD69A;color:#26392E;font-size:21px;font-weight:700;padding:18px 24px;border-radius:999px;box-shadow:0 5px 0 #C9AC63,0 12px 28px rgba(0,0,0,.3)}
 .bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.2);z-index:4;pointer-events:none}
 .bar i{display:block;height:100%;width:0;background:#ECD69A;transition:width .5s linear}
 .note{margin:0;max-width:440px;font-size:14px;line-height:1.5;color:#6B6553;text-align:center}
@@ -60,7 +60,7 @@ footer{margin-top:auto;width:100%;border-top:1px solid #E5DAC0;padding:22px 16px
 <div id="yt"></div>
 <button class="hit" id="hit" aria-label="Pausar ou continuar o vídeo"></button>
 <button class="cover" id="cover" aria-label="Ativar o som e ouvir a oração">
-<span class="sound"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6"/><path d="m17 9 6 6"/></svg><span id="coverSub">Toque para ativar o som</span></span>
+<span class="sound" id="coverSub">Toque para ativar o som</span>
 <span class="pill"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="#26392E"/></svg><span id="coverTitle">Ouvir a oração</span></span>
 </button>
 <button class="cover" id="paused" hidden aria-label="Continuar o vídeo">
@@ -134,7 +134,7 @@ var card=box.querySelector(".card"); card.style.animation="none"; void card.offs
 function stageFor(t){return t>=T2?2:t>=T1?1:0;}
 setStage(stageFor(maxT));
 $("cover").style.setProperty("--thumb","url(https://i.ytimg.com/vi/"+CONFIG.VIDEO_ID+"/hqdefault.jpg)");
-if(maxT>5){$("coverSub").textContent="Você já começou a ouvir";$("coverTitle").textContent="Continuar de onde parei";}
+/* a capa sempre mostra "Ouvir a oracao"; quem volta continua de onde parou */
 function setBar(t){var f=Math.min(1,t/TOTAL);$("bar").style.width=((1-Math.pow(1-f,3))*100).toFixed(2)+"%";}
 setBar(maxT);
 var player, unlocked=false;
